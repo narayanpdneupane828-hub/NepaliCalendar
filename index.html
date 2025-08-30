@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>नेपाली पात्रो २०८२</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      background: #f8f9fa;
+    }
+    .calendar-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px auto;
+      max-width: 700px;
+      padding: 10px;
+      background: white;
+    }
+    .calendar {
+      width: 100%;
+      font-size: 1.5rem;
+      border-collapse: collapse;
+    }
+    .calendar th, .calendar td {
+      text-align: center;
+      vertical-align: middle;
+      border: 2px solid #007bff;
+      height: 80px;
+      width: 14%;
+    }
+    .calendar th {
+      background-color: #007bff;
+      color: white;
+      font-size: 1.5rem;
+    }
+    .month-title-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      gap: 20px;
+    }
+    .month-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      min-width: 250px;
+    }
+    .today {
+      background: #ffc107;
+      border-radius: 50%;
+      padding: 10px;
+    }
+    button {
+      font-size: 1.3rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container text-center">
+  <h2 class="my-3">नेपाली पात्रो २०८२</h2>
+
+  <div class="month-title-container">
+    <button class="btn btn-outline-primary" onclick="prevMonth()">अघिल्लो महिना</button>
+    <h4 id="monthTitle" class="month-title"></h4>
+    <button class="btn btn-outline-primary" onclick="nextMonth()">अर्को महिना</button>
+  </div>
+
+  <div class="calendar-container">
+    <table class="table table-bordered calendar" id="currentCalendar">
+      <thead>
+        <tr>
+          <th>आइत</th><th>सोम</th><th>मंगल</th><th>बुध</th><th>बिही</th><th>शुक्र</th><th>शनि</th>
+        </tr>
+      </thead>
+      <tbody id="calendarBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const months = ["बैशाख","जेठ","असार","साउन","भदौ","असोज","कार्तिक","मङ्सिर","पुष","माघ","फागुन","चैत"];
+  const monthStartDays = [1,4,0,4,0,3,6,1,2,4,5,0];
+  let currentMonth = 0;
+
+  function renderCalendar(monthIndex){
+    document.getElementById('monthTitle').innerText = `${months[monthIndex]} - २०८२`;
+
+    const monthDays = [31,31,32,31,31,31,29,29,30,29,30,30];
+    const tbody = document.getElementById('calendarBody');
+    tbody.innerHTML = '';
+    let day = 1;
+    let weekday = monthStartDays[monthIndex];
+
+    for(let row=0; row<6; row++) {
+      let tr = document.createElement('tr');
+      for(let col=0; col<7; col++) {
+        let td = document.createElement('td');
+        if((row===0 && col<weekday) || day>monthDays[monthIndex]) td.innerText='';
+        else { td.innerText=day; day++; }
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+  }
+
+  function prevMonth(){ currentMonth = (currentMonth-1+months.length)%months.length; renderCalendar(currentMonth); }
+  function nextMonth(){ currentMonth = (currentMonth+1)%months.length; renderCalendar(currentMonth); }
+
+  renderCalendar(currentMonth);
+</script>
+
+</body>
+</html>
